@@ -12,18 +12,21 @@ code --install-extension .\vscode-extension\dsh-vscode-changes-0.1.1.vsix
 
 ## DSH 侧
 
-本仓库开发时，host 插件源码已包含在本目录的
-`dsh-pending-file-changes` 中；DSH Desktop 的 companion 同步链会直接从这里
-读取并同步到 web profile，无需再维护 assets/plugins 下的副本。
-
-分享给使用原版 DSH Desktop 的用户时，才需要将
-`dsh-pending-file-changes` 目录复制到 DSH Desktop 的：
+将 `dsh-pending-file-changes` 目录复制到：
 
 ```text
-<dsh-desktop>\assets\plugins\dsh-pending-file-changes
+<DSH_HOME>/profiles/web/node_modules/dsh-pending-file-changes
 ```
 
-然后按 DSH 的 companion plugin 流程同步并重启 DSH web。确认本机
+并在 `<DSH_HOME>/profiles/web/cordis.patch.yml` 加入：
+
+```yaml
+- insert:
+    - id: pending-file-changes
+      name: 'dsh-pending-file-changes'
+```
+
+重启 DSH web 后生效。确认本机
 `http://127.0.0.1:1331` 可访问；VS Code 扩展默认使用这个地址，也可以在
 `dshChanges.endpoint` 中覆盖。
 
