@@ -342,6 +342,22 @@ async function activate(context) {
     }
   }
 
+  async function openFromDshUri(uri) {
+    const params = new URLSearchParams(uri.query);
+    const requestedPath = params.get('path');
+    const sessionId = params.get('sessionId');
+    if (!requestedPath) return vscode.window.showWarningMessage('DSH Changes link is missing a file path.');
+    await refresh();
+    const resolvedPath = path.resolve(requestedPath).toLowerCase();
+    const row = [...rows.values()].find(candidate =>
+      path.resolve(candidate.path).toLowerCase() === resolvedPath
+      && (!sessionId || candidate.sessionId === sessionId));
+    if (!row) {
+      return vscode.window.showWarningMessage(`No pending DSH change found for ${path.basename(requestedPath)}.`);
+    }
+    await openDiff(row);
+  }
+
   async function openHunkReview(arg) {
     const row = resourceFromArg(arg, rows);
     if (!row) return vscode.window.showWarningMessage('No DSH pending change was selected.');
@@ -462,6 +478,11 @@ async function activate(context) {
     vscode.commands.registerCommand('dshChanges.revertHunk', (rowId, hunkId, revision) => mutateHunk(rowId, hunkId, revision, 'revert')),
     vscode.commands.registerCommand('dshChanges.previousHunk', (rowId, hunkIndex) => jumpHunk(rowId, hunkIndex, 'previous')),
     vscode.commands.registerCommand('dshChanges.nextHunk', (rowId, hunkIndex) => jumpHunk(rowId, hunkIndex, 'next')),
+    vscode.window.registerUriHandler({
+      handleUri: uri => {
+        if (uri.path === '/open') void openFromDshUri(uri);
+      },
+    }),
     vscode.workspace.onDidChangeConfiguration(event => {
       if (event.affectsConfiguration('dshChanges.endpoint')) void refresh();
     }),

@@ -2,12 +2,12 @@
 
 ## Install from a VSIX
 
-The distributable file is `dsh-vscode-changes-0.1.1.vsix`. In VS Code, open
+The distributable file is `dsh-vscode-changes-0.1.2.vsix`. In VS Code, open
 Extensions, select the `...` menu, choose **Install from VSIX...**, and select
 that file. Alternatively run:
 
 ```powershell
-code --install-extension E:\DeepseekHarness\vscode-dsh-changes\vscode-extension\dsh-vscode-changes-0.1.1.vsix
+code --install-extension E:\DeepseekHarness\vscode-dsh-changes\vscode-extension\dsh-vscode-changes-0.1.2.vsix
 ```
 
 The recipient also needs the DSH host companion plugin
