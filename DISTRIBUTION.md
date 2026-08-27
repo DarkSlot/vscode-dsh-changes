@@ -2,10 +2,10 @@
 
 ## VS Code 侧
 
-安装 `vscode-extension\\dsh-vscode-changes-0.1.1.vsix`：
+安装 `vscode-extension\\dsh-vscode-changes-0.1.2.vsix`：
 
 ```powershell
-code --install-extension .\vscode-extension\dsh-vscode-changes-0.1.1.vsix
+code --install-extension .\vscode-extension\dsh-vscode-changes-0.1.2.vsix
 ```
 
 也可以在 VS Code 的扩展视图中选择 `...` → **Install from VSIX...**。

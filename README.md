@@ -30,7 +30,7 @@
    ```powershell
    cd .\vscode-extension
    npx --yes @vscode/vsce package
-   code --install-extension .\dsh-vscode-changes-0.1.1.vsix
+   code --install-extension .\dsh-vscode-changes-0.1.2.vsix
    ```
 
 4. 打开 VS Code 的 **Source Control**。扩展默认连接
