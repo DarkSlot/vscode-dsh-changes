@@ -1,0 +1,51 @@
+{
+  "name": "dsh-vscode-changes",
+  "displayName": "DSH Changes",
+  "description": "Review and confirm or revert DSH file changes in VS Code.",
+  "version": "0.1.1",
+  "publisher": "deepseek-harness",
+  "license": "MIT",
+  "engines": { "vscode": "^1.90.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "categories": ["SCM Providers"],
+  "contributes": {
+    "commands": [
+      { "command": "dshChanges.refresh", "title": "DSH Changes: Refresh" },
+      { "command": "dshChanges.openDiff", "title": "DSH Changes: Open Diff" },
+      { "command": "dshChanges.openHunkReview", "title": "DSH Changes: Review Hunks" },
+      { "command": "dshChanges.confirmFile", "title": "DSH Changes: Confirm File", "icon": "$(check)" },
+      { "command": "dshChanges.revertFile", "title": "DSH Changes: Revert File", "icon": "$(discard)" },
+      { "command": "dshChanges.confirmHunk", "title": "DSH Changes: Confirm Block", "icon": "$(check)" },
+      { "command": "dshChanges.revertHunk", "title": "DSH Changes: Revert Block", "icon": "$(discard)" },
+      { "command": "dshChanges.previousHunk", "title": "DSH Changes: Previous Hunk", "icon": "$(chevron-up)" },
+      { "command": "dshChanges.nextHunk", "title": "DSH Changes: Next Hunk", "icon": "$(chevron-down)" }
+    ],
+    "menus": {
+      "scm/resourceState/context": [
+        { "command": "dshChanges.openDiff", "when": "scmResourceState == dshPending", "group": "1_dsh" },
+        { "command": "dshChanges.openHunkReview", "when": "scmResourceState == dshPending", "group": "1_dsh" },
+        { "command": "dshChanges.confirmFile", "when": "scmResourceState == dshPending", "group": "1_dsh" },
+        { "command": "dshChanges.revertFile", "when": "scmResourceState == dshPending", "group": "1_dsh" },
+        { "command": "dshChanges.confirmFile", "when": "scmResourceState == dshPending", "group": "inline" },
+        { "command": "dshChanges.revertFile", "when": "scmResourceState == dshPending", "group": "inline" }
+      ]
+    },
+    "configuration": {
+      "title": "DSH Changes",
+      "properties": {
+        "dshChanges.endpoint": {
+          "type": "string",
+          "default": "http://127.0.0.1:1331",
+          "description": "DSH local API base URL. The default is http://127.0.0.1:1331."
+        },
+        "dshChanges.pollIntervalMs": {
+          "type": "number",
+          "default": 1500,
+          "minimum": 500,
+          "description": "How often the extension refreshes pending changes."
+        }
+      }
+    }
+  }
+}

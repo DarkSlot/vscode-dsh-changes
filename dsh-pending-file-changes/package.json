@@ -1,0 +1,13 @@
+{
+  "name": "dsh-pending-file-changes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DSH pending file changes for the VS Code DSH Changes extension",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "license": "MIT"
+}
